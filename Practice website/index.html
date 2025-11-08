@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHRAMM | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">BHRAMM</a>
+        </div>
+
+        <nav class="navbar">
+            <a href="#" class="active">Home</a>
+            <!-- <a href="#">Services</a> -->
+            <!-- <a href="#">Skills</a> -->
+            <!-- <a href="#">Education</a> -->
+            <!-- <a href="#">Experience</a> -->
+            <!-- <a href="#">Contact</a> -->
+        </nav>
+    </header>
+
+    <section class="home">
+        <div class="home-img">
+            <img src="Img2.jpg" alt="Bhra logo">
+        </div>
+
+        <div class="home-content">
+            <h1>Hi, Myself <span>Sahil Amaliyar</span></h1>
+            <h3 class="typing-text">I'm a <span class="role"></span></h3>
+            <p>
+                I'm a passionate video editor and motion designer, focused on creating cinematic visuals
+                and storytelling through creative edits.
+            </p>
+
+            <!-- 🔽 ADDITION: Video Showcase Section -->
+            <div class="showreel">
+                <h2 class="showreel-title">Perspective</h2>
+                <div class="video-grid">
+                    <video src="clips/clip1.mp4" autoplay muted loop playsinline></video>
+                    <video src="clips/clip2.mp4" autoplay muted loop playsinline></video>
+                    <video src="clips/clip3.mp4" autoplay muted loop playsinline></video>
+                    <video src="clips/clip4.mp4" autoplay muted loop playsinline></video>
+                </div>
+            </div>
+            <!-- 🔼 END OF ADDITION -->
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <!-- <a href="#"><i class="fa-brands fa-x-twitter"></i></a> -->
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+
+            <a href="#" class="btn">Hire me</a>
+        </div>
+    </section>
+
+    <script>
+        // Typing effect script
+        const roles = ["Video Editor", "Motion Designer", "Content Creator"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        const typingSpeed = 120;
+        const erasingSpeed = 70;
+        const delayBetweenRoles = 1000;
+        const roleElement = document.querySelector(".role");
+
+        function typeRole() {
+            if (charIndex < roles[roleIndex].length) {
+                roleElement.textContent += roles[roleIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeRole, typingSpeed);
+            } else {
+                setTimeout(eraseRole, delayBetweenRoles);
+            }
+        }
+
+        function eraseRole() {
+            if (charIndex > 0) {
+                roleElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(eraseRole, erasingSpeed);
+            } else {
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeRole, typingSpeed);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => setTimeout(typeRole, 1000));
+    </script>
+</body>
+</html>
